@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
+    <script
+      src="https://kit.fontawesome.com/587e8abd56.js"
+      crossorigin="anonymous"
+    ></script>
+    <title>Carbon footprint-logger Login</title>
+  </head>
+  <body>
+
+    <div class="background">
+      <div class="stars"></div>
+      <div class="shooting-star"></div>
+      <div class="shooting-star"></div>
+      <div class="shooting-star"></div>
+      <div class="shooting-star"></div>
+      <div class="shooting-star"></div>
+    </div>
+
+    <div class="intro-wrapper">
+      <h3>Welcome to footprint logger 🌍</h3>
+      <p id="intro-paragraph">
+        calculate the amount of carbon dioxide your daily activities release
+        into the atmosphere. Strive to have the lowest carbo footprint with
+        helpful tips
+      </p>
+    </div>
+
+    <div class="wrapper">
+      <form action="/login" method="POST">
+        
+  <% if (typeof error !== "undefined") { %>
+  <p id="error-message" style="color: red;"><%= error %></p>
+  <script>
+    setTimeout(() => {
+      const errorEl = document.getElementById("error-message");
+      if (errorEl) errorEl.style.display = "none";
+    }, 3000);
+  </script>
+<% } %>
+
+        <div id="auth-section">
+          <h2>Login</h2>
+          <div class="input-box">
+            <input
+              name="email"
+              placeholder="Email"
+              type="text"
+              autocomplete="off"
+              required
+            />
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="input-box">
+            <input
+              name="password"
+              placeholder="Password"
+              type="password"
+              autocomplete="off"
+              required
+            />
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <button id="login-btn">Login</button>
+          <div class="register-link">
+            <p>Don't have an account? <a href="/signup">Register</a></p>
+          </div>
+        </div>
+      </form>
+    </div>
+    
+  </body>
+
+</html>

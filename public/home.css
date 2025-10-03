@@ -1,0 +1,207 @@
+:root {
+  --accent-color: #00ffc4;
+  --text-color: #f9f9f9;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #000;
+  color: #fff;
+}
+
+html {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 20px;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #111; 
+  padding: 1rem 2rem;
+  box-shadow: 0 0 10px rgba(0, 255, 196, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 50px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00ffc4;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  height: 50px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #00ffc4;
+}
+
+.logout {
+  background-color: #00ffc4;
+  color: #000 !important;
+  padding: 0.5rem 0.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.logout:hover {
+  background-color: #04ae89;
+  transform: scale(1.05);
+}
+
+.welcome {
+  color: #aaa;
+  font-size: 1rem;
+}
+
+h1{
+font-size: 2rem;
+text-align: center;
+}
+
+p{
+  font-size: 1rem;
+}
+
+h3{
+  font-size: 1rem;
+}
+
+th { 
+  color: var(--accent-color);
+  font-size: 1rem;
+}
+
+#activity-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+#activity-table th, #activity-table td {
+  border: 1px solid black;
+  padding: 0.75rem;
+  text-align: center;
+   background-color: var(--accent-color);
+   color: #000;
+}
+
+#table-body{
+  font-size: 0.8rem;
+  height: 50px;
+  font-weight: 200;
+}
+
+select{
+height: 20px;
+width: 80%;
+font-size: 0.5rem;
+font-weight: 200;
+}
+
+select option{
+font-size: 0.5rem;
+font-weight: 200;
+}
+
+.btn {
+  padding:  5px;
+  background-color: var(--accent-color);
+  cursor: pointer;
+  border: none;
+  border-radius: 1000px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  height: 40px;
+}
+
+.btn-container {
+  padding-right: 500px;
+}
+
+#calculate-button{
+  margin-top: 0.5rem;
+}
+
+.btn:hover {
+  font-size: 0.9rem;
+}
+
+.activities-wrapper{
+  /* width: 50%; */
+  padding: 0 5rem;
+}
+
+.chart-wrapper {
+  width: 50%;
+  height: inherit;
+  font-size: 2rem;
+}
+
+/* .content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 1rem 2rem;
+
+  text-align: left; /* fix text center issue */
+
+
+/* Table + chart layout */
+.activities-wrapper {
+  flex: 1;
+}
+
+.chart-wrapper {
+  flex: 1;
+}
+
+/* Notepad-style tips */
+.tips-wrapper {
+  flex: 1;
+  background: #fffbe6; /* pale yellow paper */
+  color: #222;
+  font-family: "Courier New", monospace;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0px #c9c9c9, -1px -1px 0px #fff inset;
+  line-height: 1.6;
+  max-height: 500px;
+  overflow-y: auto;
+  white-space: pre-line;
+  position: relative;
+}
+
+.tips-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50px;
+  width: calc(100% - 100px);
+  height: 100%;
+  border-left: 2px solid #ff5c5c; /* red margin line like a notebook */
+  pointer-events: none;
+}

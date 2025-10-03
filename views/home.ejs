@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Footprint logger</title>
+    <link rel="stylesheet" href="/home.css" />
+    <script src="/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">Footprint Logger 🌍</div>
+      <ul class="nav-links">
+        <li><a href="/leaderboard" class="logout">Leaderboard</a></li>
+
+    <li><a href="/logout" class="logout">Logout</a></li>
+      </ul>
+      <div class="welcome">Hi, <%= userInfo.userName %> 👋</div>
+    </nav>
+<h1>Welcome back, <%= userInfo.userName %>!</h1>
+      <p>Your email: <%= userInfo.email %></p>
+    <main class="content">
+      <div class="activities-wrapper">
+        <% if (weeklySummary) { %>
+  <p>This Week's Total: <%= weeklySummary.weeklyTotal.toFixed(2) %> kg</p>
+<% } %>
+
+        <div class="btn-container">
+        <button class="btn" onclick="addRow()">Add Activity</button>
+      </div>
+        <table id="activity-table">
+          <thead>
+            <tr>
+              <th>Activity</th>
+              <th>CO2 Emission (kg)</th>
+            </tr>
+          </thead>
+
+  <tbody id="table-body">
+  <% activities.forEach(function(act) { %>
+    <tr>
+      <td><%= act.activity %></td>
+      <td><%= act.emission %></td>
+    </tr>
+  <% }) %>
+</tbody>
+         
+        </table>
+        <div class="btn-container">
+        <button class="btn" id="calculate-button" onclick="calculateTotal()">
+          Calculate Total CO2
+        </button></div>
+        <h3 id="total-co2"></h3>
+         <div class="chart-wrapper">
+  <canvas id="footprintChart"></canvas>
+      </div>
+     <div class="tips-wrapper">
+  <h3>📝 Reduce Your Carbon Footprint</h3>
+  <ul>
+    <li>Use public transport, cycle, or walk instead of driving.</li>
+    <li>Eat more plant-based meals.</li>
+    <li>Take shorter, cooler showers.</li>
+    <li>Switch off lights and unplug devices when not in use.</li>
+    <li>Choose energy-efficient appliances.</li>
+    <li>Buy local and seasonal produce.</li>
+    <li>Recycle and reduce single-use plastics.</li>
+    <li>Plant trees or support reforestation projects.</li>
+  </ul>
+</div>
+    </main>
+  </body>
+</html>
